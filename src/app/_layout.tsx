@@ -1,18 +1,24 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+import { Stack } from 'expo-router';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { useFonts } from 'expo-font';
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
+export default function RootLayout() {
 
-SplashScreen.preventAutoHideAsync();
+  const [carregar, erro] = useFonts({
+    Geometry_Pro: require("../../assets/fonts/GeometrySoftPro-Bold.otf"),
+  });
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+  if (erro) {
+    throw erro;
+  }
+
+  if (!carregar) {
+    return null;
+  }
+
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <SafeAreaProvider>
+      <Stack screenOptions={{ headerShown: false, }} />
+    </SafeAreaProvider>
   );
 }
